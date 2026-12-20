@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070914">
+  <title>NEXUS — THE MIND GRID</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <canvas id="particle-field"></canvas>
+  <div class="scanlines"></div>
+
+  <main class="app-shell">
+
+    <header class="topbar">
+      <a class="wordmark" href="#">
+        <span class="wordmark-mark">N</span>
+        <span>NEXUS</span>
+        <small>/ MIND GRID</small>
+      </a>
+
+      <div class="topbar-right">
+        <span class="system-status"><i></i> SYSTEM ONLINE</span>
+        <button class="icon-button" id="sound-toggle" type="button">
+          <span id="sound-icon">♫</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+
+    <section class="screen active" id="menu-screen">
+
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-line"></span>
+          A STRATEGIC INTELLIGENCE EXPERIMENT
+        </p>
+
+        <h1 id="hero-title">
+          THE MIND<br>
+          <span>GRID</span><b class="title-period">.</b>
+        </h1>
+
+        <p class="hero-subtitle">
+          Every move changes the universe.
+        </p>
+
+        <p class="hero-description">
+          Two minds. Nine cells. One shifting balance of power.<br>
+          Enter the grid and prove your intelligence.
+        </p>
+      </div>
+
+      <div class="menu-console glass-panel">
+
+        <div class="console-heading">
+          <span>01 / CONFIGURE YOUR DUEL</span>
+          <span class="tiny-status">READY</span>
+        </div>
+
+        <div class="mode-picker">
+
+          <button class="mode-card selected"
+                  data-mode="pvp" type="button">
+            <span class="mode-symbol">⇄</span>
+            <span class="mode-title">DUAL LINK</span>
+            <small>PLAYER VS PLAYER</small>
+          </button>
+
+          <button class="mode-card"
+                  data-mode="ai" type="button">
+            <span class="mode-symbol">⌬</span>
+            <span class="mode-title">NEURAL DUEL</span>
+            <small>PLAYER VS AI</small>
+          </button>
+
+        </div>
+
+        <div class="difficulty-wrap" id="difficulty-wrap">
+
+          <div class="field-label">
+            <span>AI INTELLIGENCE</span>
+            <span class="field-note">SELECT A CHALLENGE</span>
+          </div>
+
+          <div class="difficulty-picker">
+
+            <button class="difficulty-option selected"
+                    data-difficulty="beginner">
+              BEGINNER
+            </button>
+
+            <button class="difficulty-option"
+                    data-difficulty="strategic">
+              STRATEGIC
+            </button>
+
+            <button class="difficulty-option"
+                    data-difficulty="impossible">
+              IMPOSSIBLE
+            </button>
+
+          </div>
+        </div>
+
+        <button class="primary-button" id="play-button">
+          <span>INITIALIZE MATCH</span>
+          <b>↗</b>
+        </button>
+
+        <p class="console-footnote">
+          ✦ YOUR DECISIONS SHAPE THE OUTCOME
+        </p>
+
+      </div>
+
+      <div class="hero-orbit">
+        <div class="orbit-ring ring-a"></div>
+        <div class="orbit-ring ring-b"></div>
+        <div class="orbit-core">N<span>9</span></div>
+        <div class="orbit-node node-a"></div>
+        <div class="orbit-node node-b"></div>
+      </div>
+
+      <div class="menu-bottom">
+        <span>NX-09 // COGNITIVE ARENA</span>
+        <span>EST. IN THE DIGITAL FRONTIER</span>
+      </div>
+
+    </section>
+
+    <!-- GAME SCREEN -->
+
+    <section class="screen game-screen" id="game-screen">
+
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            LIVE SIMULATION
+          </p>
+          <h2>THE <span>GRID</span></h2>
+        </div>
+
+        <div class="match-code">
+          <small>MATCH ID</small>
+          <strong id="match-id">NX-0001</strong>
+        </div>
+      </div>
+
+      <div class="arena-layout">
+
+        <!-- PLAYER INFORMATION -->
+
+        <aside class="side-panel glass-panel">
+
+          <div class="panel-kicker">01 / ENTITIES</div>
+
+          <div class="entity-card entity-x active" id="entity-x">
+            <div class="entity-icon">X</div>
+
+            <div class="entity-info">
+              <strong>CYBER PHOENIX</strong>
+              <small>PLAYER ONE / X</small>
+            </div>
+
+            <span class="entity-live"></span>
+          </div>
+
+          <div class="entity-card entity-o" id="entity-o">
+            <div class="entity-icon">O</div>
+
+            <div class="entity-info">
+              <strong>VOID ORACLE</strong>
+              <small id="entity-o-subtitle">PLAYER TWO / O</small>
+            </div>
+
+            <span class="entity-live"></span>
+          </div>
+
+          <div class="turn-readout">
+            <span class="readout-label">CURRENT TURN</span>
+            <strong id="turn-name">CYBER PHOENIX</strong>
+            <small id="turn-caption">AWAITING INPUT</small>
+          </div>
+
+          <div class="energy-block">
+
+            <div class="energy-label">
+              <span>COMBO ENERGY</span>
+              <strong id="energy-value">00%</strong>
+            </div>
+
+            <div class="energy-track">
+              <div id="energy-fill"></div>
+            </div>
+
+            <small id="energy-caption">
+              BUILD YOUR MOMENTUM
+            </small>
+
+          </div>
+
+          <div class="ai-message" id="ai-message">
+            <span class="ai-pulse"></span>
+            <span id="ai-message-text">
+              The grid is yours to command.
+            </span>
+          </div>
+
+        </aside>
+
+        <!-- GAME BOARD -->
+
+        <section class="board-zone">
+
+          <div class="board-topline">
+            <span>NEURAL INTERFACE <i></i></span>
+            <span>3 × 3 MATRIX</span>
+          </div>
+
+          <div class="board-frame">
+
+            <div class="board-glow"></div>
+
+            <div class="game-board" id="game-board"
+                 role="grid" aria-label="Tic-tac-toe board">
+
+              <button class="cell" data-index="0"
+                      role="gridcell"
+                      aria-label="Row 1, column 1"></button>
+
+              <button class="cell" data-index="1"
+                      role="gridcell"
+                      aria-label="Row 1, column 2"></button>
+
+              <button class="cell" data-index="2"
+                      role="gridcell"
+                      aria-label="Row 1, column 3"></button>
+
+              <button class="cell" data-index="3"
+                      role="gridcell"
+                      aria-label="Row 2, column 1"></button>
+
+              <button class="cell" data-index="4"
+                      role="gridcell"
+                      aria-label="Row 2, column 2"></button>
+
+              <button class="cell" data-index="5"
+                      role="gridcell"
+                      aria-label="Row 2, column 3"></button>
+
+              <button class="cell" data-index="6"
+                      role="gridcell"
+                      aria-label="Row 3, column 1"></button>
+
+              <button class="cell" data-index="7"
+                      role="gridcell"
+                      aria-label="Row 3, column 2"></button>
+
+              <button class="cell" data-index="8"
+                      role="gridcell"
+                      aria-label="Row 3, column 3"></button>
+
+            </div>
+
+            <div class="win-beam" id="win-beam"></div>
+
+          </div>
+
+          <div class="board-status" id="board-status"
+               aria-live="polite">
+            <span class="status-dot"></span>
+            <span id="status-text">AWAITING FIRST MOVE</span>
+          </div>
+
+          <div class="game-actions">
+            <button class="secondary-button" id="restart-button">
+              ↻ RESTART MATCH
+            </button>
+
+            <button class="text-button" id="menu-button">
+              ← RETURN TO MENU
+            </button>
+          </div>
+
+        </section>
+
+        <!-- STATISTICS -->
+
+        <aside class="stats-panel glass-panel">
+
+          <div class="panel-kicker">02 / MATCH DATA</div>
+
+          <div class="stat-total">
+            <small>TOTAL MATCHES</small>
+            <strong id="stat-total">0</strong>
+          </div>
+
+          <div class="stat-row">
+            <span><i class="stat-dot dot-x"></i> PLAYER WINS</span>
+            <strong id="stat-player">0</strong>
+          </div>
+
+          <div class="stat-row">
+            <span><i class="stat-dot dot-o"></i> AI / O WINS</span>
+            <strong id="stat-ai">0</strong>
+          </div>
+
+          <div class="stat-row">
+            <span><i class="stat-dot dot-draw"></i> DRAWS</span>
+            <strong id="stat-draw">0</strong>
+          </div>
+
+          <div class="streak-box">
+            <small>ACTIVE WIN STREAK</small>
+
+            <strong>
+              <span id="stat-streak">0</span>
+              <em>×</em>
+            </strong>
+
+            <div class="streak-track">
+              <span id="streak-fill"></span>
+            </div>
+          </div>
+
+          <button class="reset-stats" id="reset-stats">
+            RESET STATISTICS
+          </button>
+
+        </aside>
+
+      </div>
+
+      <footer class="game-footer">
+        <span>NEXUS CORE // BUILD 09.4</span>
+        <span>PLAY WITH INTENT. THINK BEYOND.</span>
+      </footer>
+
+    </section>
+
+  </main>
+
+  <!-- RESULT POPUP -->
+
+  <div class="result-overlay" id="result-overlay"
+       aria-hidden="true">
+
+    <div class="result-card glass-panel">
+
+      <div class="result-emblem" id="result-emblem">✦</div>
+
+      <p class="eyebrow">SIMULATION COMPLETE</p>
+
+      <h2 id="result-title">GRID DOMINATED</h2>
+
+      <p id="result-description">
+        The balance of power has shifted.
+      </p>
+
+      <div class="result-actions">
+
+        <button class="primary-button" id="play-again-button">
+          <span>PLAY AGAIN</span>
+          <b>↗</b>
+        </button>
+
+        <button class="text-button" id="result-menu-button">
+          RETURN TO MAINFRAME
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+</body>
+</html>
